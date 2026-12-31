@@ -4,7 +4,7 @@
 
 ## 从哪里开始
 
-双击从本仓库 [Releases](https://github.com/YZQForest/research-workbench/releases) 下载的「科研工作台-arm64.dmg」，把里面的 App 拖到「应用程序」即可使用；也可以从源码运行构建脚本自行打包。源码根目录包含 Mac 端、浏览器端、服务端和构建脚本。更新查询协议及发布清单生成方法见 [后台更新接口](使用文档/后台更新接口.md)。
+双击从本仓库 [Releases](https://github.com/YZQForest/research-workbench/releases) 下载的 `ResearchWorkbench-3.8.1-macos-arm64.dmg`，把里面的 App 拖到「应用程序」即可使用；也可以从源码运行构建脚本自行打包。源码根目录包含 Mac 端、浏览器端、服务端和构建脚本。更新查询协议及发布清单生成方法见 [后台更新接口](使用文档/后台更新接口.md)。
 
 ## 安装与使用
 
