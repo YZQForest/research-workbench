@@ -1,0 +1,27 @@
+# 环境变量与密钥
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# 运行数据与日志
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# 依赖与构建产物
+node_modules/
+macos/.build/
+macos/.swiftpm/
+.build/
+dist/
+*.dmg
+.workbench-image.*
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db

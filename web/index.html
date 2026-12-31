@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科研 Agent 工作台 · 自托管研究环境</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/profile.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧主导航栏 -->
+    <aside class="nav-rail">
+      <div class="brand-header">
+        <div class="brand-logo">研</div>
+        <div class="brand-text">
+          <div class="brand-title">研究工作台</div>
+          <div class="brand-sub">
+            <span class="status-dot online" id="mac-dot"></span>
+            <span id="mac-status-text">正在连接</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-projects">
+        <div class="nav-group-row">
+          <span class="nav-group-label">科研课题</span>
+          <button id="btn-new-project" class="icon-btn" title="新建课题">＋</button>
+        </div>
+        <div id="project-list" class="project-list"></div>
+      </div>
+
+      <section class="flow-rail"><h3>研究流程</h3><button id="preparation">00　技能工具安装与自定义系统提示词</button><div id="flow-steps"></div></section>
+      <nav class="nav-menu">
+        <div class="nav-group-label">工作空间</div>
+        <button class="nav-item active" data-view="workbench"><span>◫</span> 科研工作台</button>
+        <button class="nav-item" data-view="assistant">对话与 Agent</button>
+        <button class="nav-item" data-view="providers"><span>◈</span> 模型连接</button>
+        <button class="nav-item" data-view="extensions"><span>❖</span> 工具与技能</button>
+        <button class="nav-item" data-view="doctor"><span>✚</span> 运行依赖</button>
+        <button class="nav-item" data-view="profile"><span>◉</span> 个人科研主页</button>
+      </nav>
+
+      <div class="nav-footer">
+        <button id="btn-theme" class="subtle-btn full-width">◐ 切换浅色 / 深色</button>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <div class="main-stage">
+      <!-- 1. 科研工作台视图 -->
+      <section id="view-workbench" class="view active workbench-layout">
+        <header class="desk-top"><strong id="project-name">研究工作区</strong><button id="show-stage-brief" type="button">阶段任务书</button><button id="btn-ask-other-ai" class="primary-btn">问其他 AI</button><select id="stage-select" aria-label="研究阶段" hidden></select></header>
+        <div class="desk-scroll"><article class="desk-page">
+          <div class="desk-symbol" hidden></div><h1 id="desk-title" hidden></h1><p id="desk-direction" hidden></p>
+          <details id="research-progress" hidden><summary>科研进度 <span id="progress-count"></span><span id="progress-stops"></span></summary><div id="progress-list"></div></details>
+          <div id="desk-tabs" hidden><button data-panel="stage-work">工作区</button><button data-panel="result">成果</button><button data-panel="files">材料</button><button data-panel="runs">运行与证据</button><button data-panel="conversation">对话</button></div>
+          <section id="stage-work"><div class="stage-sheet"><h1 id="work-title">研究工作区</h1>
+            <p id="stage-subtitle" class="muted"></p><details id="path-bar" hidden><summary>调整研究路径</summary><label>研究路径 <select id="research-path"></select></label><span id="route-reason"></span></details><div class="task-layout"><div><details><summary>本步记录</summary><aside id="stage-activity"></aside></details><strong id="current-action"></strong><details><summary>更换任务</summary><div id="task-choices" aria-label="本阶段任务"></div></details></div><div class="task-form"><section id="paper-reader" hidden><header><strong>论文原文</strong><button id="import-paper">导入论文…</button></header><select id="paper-choice" aria-label="当前论文"></select>
+            <pre id="paper-text"></pre><div class="reader-pages"><button id="page-prev">上一段</button><span id="paper-page"></span><button id="page-next">下一段</button><label><input id="whole-paper" type="checkbox" checked> 分析整篇</label></div></section>
+            <div class="action-field"><select id="action-list" hidden aria-label="阶段工具"></select><label id="bib-file" hidden>打开书目文件<input id="bib-upload" type="file" accept=".bib,.ris,.txt"></label></div>
+            <label class="action-field"><span id="field-caption">研究内容</span><textarea id="stage-input" rows="2"></textarea></label>
+            <div id="task-worksheet" hidden></div><details id="task-options"><summary></summary><div id="structured-fields"></div></details></div></div><div id="task-bar"><div id="task-model"></div><button type="button" id="stage-execute"></button></div>
+          </div><section id="source-box" hidden><h3>本步交接输入</h3><div id="source-list"></div></section></section>
+          <section id="conversation"></section>
+          <section id="result" hidden><div id="candidate-tabs" class="chip-row"></div><article id="handoff-viewer"></article>
+            <details id="review"><summary>审核所选版本</summary>
+              <label class="field">采纳理由<input id="inp-rationale"></label><label class="field">下一阶段约束<input id="inp-constraints"></label>
+              <div class="chip-row"><button id="btn-approve-only">仅通过</button><button id="btn-approve-next">通过并开始下一步</button><button id="btn-rollback">退回本阶段</button></div>
+            </details>
+          </section>
+          <section id="files" hidden><label class="file-picker">导入文本材料<input type="file" multiple id="upload"></label><p class="muted">勾选要随下一条指令发送的材料。</p><div id="file-list"></div></section>
+          <section id="runs" hidden><h3>运行记录</h3><div id="runs-box"></div><h3>证据来源</h3><div id="evidence-links"></div><div class="inline-search"><input id="trace-target-input" placeholder="表格或主张 ID"><button id="btn-trace-back">追溯</button></div><pre id="evidence-box"></pre></section>
+        </article></div>
+        <footer class="compose-wrap"><div class="compose-box"><textarea id="inp-instruction" rows="2" aria-label="研究指令" placeholder="你想研究什么？"></textarea><div class="compose-tools">
+          <button id="paperclip" title="添加材料" hidden>＋ 材料</button><select id="favorite-quick" aria-label="常用模型" hidden></select><select id="sel-provider" aria-label="模型连接"></select><select id="sel-model" aria-label="模型"></select><button id="recommend-model">推荐</button><select id="sel-effort" aria-label="推理强度" hidden></select><select id="skill" aria-label="科研技能"></select>
+          <button id="btn-run-stage" title="发送（Ctrl / ⌘ + Enter）" aria-label="发送指令">↑</button>
+        </div></div><small id="desk-status" role="status"></small></footer>
+      </section>
+
+
+
+      <!-- 3. 模型连接 视图 -->
+      <section id="view-assistant" class="view page-view"><header class="chat-header"><h2>对话与 Agent</h2><select aria-label="对话历史" id="chat-session"><option value="">新对话</option></select><button id="chat-new">新对话</button></header>
+        <div class="chat-stream" id="chat-history" aria-live="polite"></div>
+        <div class="chat-composer"><textarea id="chat-prompt" rows="3" placeholder="写消息…" aria-label="消息输入框"></textarea>
+        <div class="chat-controls"><select id="chat-kind" aria-label="任务"><option value="chat">对话</option><option value="image">生成图片</option><option value="video">生成视频</option></select>
+        <label id="chat-attach">附件<input type="file" id="chat-file" accept="image/*,video/*" hidden></label><select id="chat-choice" aria-label="对话模型"></select><select id="chat-effort" aria-label="思考程度"></select><select id="media-choice" aria-label="生成模型" hidden></select><button id="media-check" hidden>检查视频任务</button><button id="chat-send" title="⌘↩ 发送，↩ 换行">发送 ↑</button></div></div></section>
+      <section id="view-providers" class="view page-view">
+        <div class="page-header">
+          <div>
+            <h2>模型连接</h2>
+            <p class="muted">连接自己的 API 账户，或使用 Mac 上已登录的 Codex。</p>
+          </div>
+          <button id="btn-discover-codex" class="primary-btn">↻ 重新发现本机 Codex</button>
+        </div>
+        <details class="surface-card"><summary>添加其他兼容供应商</summary><form id="add-compatible"><label class="field">供应商名称<input required name="name"></label><label class="field">OpenAI 兼容接口根地址（含版本路径）<input required type="url" name="baseURL"></label><button>添加连接</button></form></details><div id="providers-list" class="card-grid"></div>
+      </section>
+
+      <!-- 4. 工具与技能视图 -->
+      <section id="view-extensions" class="view page-view">
+        <div class="page-header">
+          <div>
+            <h2>技能工具安装与自定义系统提示词</h2>
+            <label>自定义系统提示词<textarea id="custom-prompt" maxlength="8000" placeholder="填写研究规范、输出格式或语言偏好"></textarea></label><button id="save-custom">保存提示词</button>
+          </div>
+        </div>
+        <h3 class="section-heading">已安装扩展</h3>
+        <div id="installed-extensions" class="card-grid"></div>
+        <h3 class="section-heading" style="margin-top:24px">开源科研技能目录</h3>
+        <div id="popular-skills" class="card-grid"></div>
+      </section>
+
+      <!-- 5. 运行依赖视图 -->
+      <section id="view-doctor" class="view page-view">
+        <div class="page-header">
+          <div>
+            <h2>启动运行依赖（仅诊断，不擅自安装）</h2>
+            <p class="muted">缺失 LaTeX 等阶段可选组件不会阻塞文献检索与精读阶段。</p>
+          </div>
+          <button id="btn-refresh-doctor" class="primary-btn">↻ 重新检查</button>
+        </div>
+        <div id="doctor-list" class="card-grid"></div>
+      </section>
+
+      <!-- 6. 个人科研主页视图 -->
+      <section id="view-profile" class="view page-view">
+        <div id="personal-dashboard" class="rp"></div>
+        <button id="btn-toggle-share" class="subtle-btn">管理个人资料分享</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- 精致自定义弹窗（告别浏览器原生 prompt） -->
+  <dialog id="consult-dialog">
+    <header><div><small id="consult-stage"></small><h2>问其他 AI</h2></div><button id="consult-close" aria-label="关闭">关闭</button></header>
+    <form id="consult-form">
+      <div id="consult-prepare"><label class="field" id="consult-history-label" hidden>继续本阶段咨询<select id="consult-history"></select></label>
+        <label class="field" id="consult-project-label">课题名称<input id="consult-project"></label>
+        <label class="field">向谁提问<select id="consult-service"><option>Gemini</option><option>ChatGPT</option><option>Claude</option><option>DeepSeek</option><option>Kimi</option><option>通义千问</option><option>其他 AI</option></select></label>
+        <label class="field">咨询问题<textarea rows="3" id="consult-question"></textarea></label>
+        <label class="field">允许分享的原文选段（选填）<textarea rows="3" id="consult-excerpt"></textarea></label>
+      </div>
+      <div id="consult-review" hidden>
+        <details open><summary>提问稿</summary><pre id="consult-draft" class="file-preview"></pre></details><button type="button" id="consult-copy">复制提问稿</button>
+        <label class="field">外部 AI 的回答<textarea rows="4" id="consult-answer"></textarea></label>
+        <label class="field">希望带回课题的意见（选填）<textarea rows="2" id="consult-adopt"></textarea></label>
+      </div>
+      <p role="status" id="consult-status"></p><button class="primary-btn" id="consult-submit">生成提问稿</button>
+    </form>
+  </dialog>
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">弹窗标题</h3>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="subtle-btn">取消</button>
+        <button id="modal-confirm" class="primary-btn">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/profile.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

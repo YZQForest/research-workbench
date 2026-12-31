@@ -1,0 +1,14 @@
+{
+  "name": "research-agent-workbench-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "自托管科研 Agent 工作台核心服务与工作流引擎",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/test-*.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

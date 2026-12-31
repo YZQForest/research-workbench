@@ -1,0 +1,13 @@
+{
+  "dataset_name": "synthetic-cache-access-trace-v1",
+  "data_origin": "合成访问轨迹样本（含热点重访问与偶发扫描噪声，仅用于离线可复算工作流验证）",
+  "capacity": 4,
+  "hit_latency_ms": 0.4,
+  "miss_latency_ms": 8.5,
+  "requests": [
+    "k1", "k2", "k3", "k4", "k1", "k2", "k1", "k3",
+    "scan1", "scan2", "scan3", "scan4",
+    "k1", "k2", "k3", "k4", "k1", "k2", "k1", "k3",
+    "scan5", "scan6", "k1", "k2", "k1", "k3", "k4", "k1"
+  ]
+}

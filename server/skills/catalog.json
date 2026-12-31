@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "matplotlib",
+    "name": "科研绘图",
+    "summary": "将实验指标画成可复核的图表，输出绘图脚本、单位和矢量图。",
+    "stages": [
+      "07_synthesize",
+      "08_writing"
+    ],
+    "auto": true
+  },
+  {
+    "slug": "statistical-analysis",
+    "name": "统计分析与假设检验",
+    "summary": "根据配对结构选检验，报告效应量、置信区间及假设检查。",
+    "stages": [
+      "05_experiment",
+      "06_verify",
+      "07_synthesize"
+    ],
+    "auto": true
+  },
+  {
+    "slug": "scikit-learn",
+    "name": "机器学习基线",
+    "summary": "建立防泄漏的数据管道，固定划分并比较交叉验证结果。",
+    "stages": [
+      "05_experiment",
+      "06_verify"
+    ],
+    "auto": true
+  },
+  {
+    "slug": "polars",
+    "name": "表格清洗与聚合",
+    "summary": "检查字段类型和重复键，用惰性查询聚合实验指标并记录数据版本。",
+    "stages": [
+      "05_experiment",
+      "07_synthesize"
+    ],
+    "auto": true
+  },
+  {
+    "slug": "networkx",
+    "name": "图网络分析",
+    "summary": "核对边方向与权重，计算连通分量及中心性，输出节点和边表。",
+    "stages": [
+      "05_experiment",
+      "07_synthesize"
+    ],
+    "auto": false
+  },
+  {
+    "slug": "sympy",
+    "name": "符号推导验证",
+    "summary": "声明变量定义域，推导公式，并用边界值和数值代入复核。",
+    "stages": [
+      "04_innovation",
+      "05_experiment",
+      "06_verify"
+    ],
+    "auto": false
+  },
+  {
+    "slug": "seaborn",
+    "name": "统计图形比较",
+    "summary": "按组检查分布与样本量，选择分面和误差区间并输出图注。",
+    "stages": [
+      "07_synthesize",
+      "08_writing"
+    ],
+    "auto": false
+  }
+]

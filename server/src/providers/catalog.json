@@ -1,0 +1,58 @@
+[
+  {
+    "id": "prov_openai_api",
+    "name": "OpenAI",
+    "vendor": "OpenAI",
+    "base": "https://api.openai.com/v1",
+    "env": "OPENAI_API_KEY"
+  },
+  {
+    "id": "prov_anthropic_api",
+    "name": "Anthropic · Claude",
+    "vendor": "Anthropic",
+    "base": "https://api.anthropic.com/v1",
+    "env": "ANTHROPIC_API_KEY"
+  },
+  {
+    "id": "prov_gemini_api",
+    "name": "Google · Gemini",
+    "vendor": "Google",
+    "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "env": "GEMINI_API_KEY"
+  },
+  {
+    "id": "prov_deepseek_api",
+    "name": "深度求索 · DeepSeek",
+    "vendor": "DeepSeek",
+    "base": "https://api.deepseek.com/v1",
+    "env": "DEEPSEEK_API_KEY"
+  },
+  {
+    "id": "prov_qwen_api",
+    "name": "阿里云百炼 · 通义千问（北京）",
+    "vendor": "Alibaba",
+    "base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "env": "DASHSCOPE_API_KEY"
+  },
+  {
+    "id": "prov_moonshot_api",
+    "name": "月之暗面 · Kimi（中国）",
+    "vendor": "Moonshot",
+    "base": "https://api.moonshot.cn/v1",
+    "env": "MOONSHOT_API_KEY"
+  },
+  {
+    "id": "prov_mistral_api",
+    "name": "Mistral AI",
+    "vendor": "Mistral",
+    "base": "https://api.mistral.ai/v1",
+    "env": "MISTRAL_API_KEY"
+  },
+  {
+    "id": "prov_xai_api",
+    "name": "xAI · Grok",
+    "vendor": "xAI",
+    "base": "https://api.x.ai/v1",
+    "env": "XAI_API_KEY"
+  }
+]
